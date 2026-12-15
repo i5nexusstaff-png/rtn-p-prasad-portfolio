@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowUpRight, Play } from 'lucide-react';
 import { awards, local, type Award } from '../../data/awards';
+import { H } from '../../data/company';
 import { useDesktop, useFinePointer } from '../../hooks/useMedia';
 import { useOverlays } from '../Overlays';
 import { EASE, Img, Reveal, SectionLabel, SplitWords } from '../ui/motion';
@@ -9,25 +10,31 @@ import AwardShowcase from './AwardShowcase';
 
 type Shot = { src: string; alt: string; title: string; meta: string; tall?: boolean };
 
-/** The supplied event photos, arranged in three columns that drift at different speeds. */
+/** The supplied event photos and picks from the i5housing.com gallery, arranged in three columns that drift at different speeds. */
 const SHOTS: Shot[][] = [
   [
     { src: local('trailblazers-2026'), alt: 'Rtn. P. Prasad receiving the Trailblazers Tamil Nadu 2026 honour', title: 'Trailblazers Tamil Nadu', meta: 'The Times of India · 2026' },
     { src: local('news18-2022-trophy'), alt: 'Rtn. P. Prasad with the News18 Property Awards 2022 trophy', title: 'News18 Property Awards', meta: 'News18 Tamil Nadu · 2022', tall: true },
     { src: local('trendsetters-frame'), alt: 'Rtn. P. Prasad receiving the Trendsetters of Tamil Nadu frame', title: 'Trendsetters of Tamil Nadu', meta: 'The Times of India' },
     { src: local('times-business-2026'), alt: 'Rtn. P. Prasad at the Times Business Awards Chennai 2026', title: 'Times Business Awards', meta: 'Chennai · 2026' },
+    { src: H('/images/times_emerging_6.jpg'), alt: 'Rtn. P. Prasad receiving the Times Emerging Icons frame', title: 'Times Emerging Icons', meta: 'The Times of India · 2019' },
+    { src: H('/images/news18_2022_4.jpg'), alt: 'Award winners on stage at the News18 Tamil Nadu Property Awards 2022', title: 'With the winners', meta: 'News18 Property Awards · 2022' },
   ],
   [
     { src: local('times-business-2026-award'), alt: 'Rtn. P. Prasad receiving the Times Business Awards Chennai 2026 trophy', title: 'Affordable Housing Project of 2026', meta: 'Times Business Awards Chennai' },
     { src: local('trendsetters-2024'), alt: 'Rtn. P. Prasad receiving the Trendsetters 2024 honour', title: 'Trendsetters 2024', meta: 'The Times of India' },
     { src: local('news18-2022-speech'), alt: 'Rtn. P. Prasad addressing the News18 Property Awards 2022', title: 'Acceptance address', meta: 'News18 Property Awards · 2022', tall: true },
     { src: local('trendsetters-group'), alt: 'Honourees on stage at Trendsetters of Tamil Nadu', title: 'Among the Trendsetters', meta: 'The Times of India' },
+    { src: H('/images/news18_2022_3.jpg'), alt: 'Rtn. P. Prasad receiving the News18 Property Awards 2022 trophy', title: 'Receiving the trophy', meta: 'News18 Property Awards · 2022' },
+    { src: H('/images/times_emerging_2.jpg'), alt: 'Rtn. P. Prasad with colleagues and the Times Emerging Icons frame', title: 'A shared honour', meta: 'Times Emerging Icons · 2019' },
   ],
   [
     { src: local('trailblazers-2026-honour'), alt: 'Rtn. P. Prasad with the Trailblazers Tamil Nadu 2026 certificate and memento', title: 'Token of honour', meta: 'Trailblazers Tamil Nadu · 2026', tall: true },
     { src: local('news18-2022-stage'), alt: 'Rtn. P. Prasad receiving the News18 Tamil Nadu Property Award 2022', title: 'Property Award 2022', meta: 'News18 Tamil Nadu' },
     { src: local('trendsetters-stage'), alt: 'Rtn. P. Prasad on stage at Trendsetters of Tamil Nadu', title: 'On stage', meta: 'Trendsetters of Tamil Nadu' },
     { src: local('news18-2022-address'), alt: 'Rtn. P. Prasad speaking at the News18 Property Awards 2022', title: 'In his words', meta: 'News18 Property Awards · 2022' },
+    { src: H('/images/trend_setter_4.jpg'), alt: 'Rtn. P. Prasad being congratulated on stage at Trendsetters of Tamil Nadu', title: 'A handshake on stage', meta: 'Trendsetters of Tamil Nadu' },
+    { src: H('/images/times_emerging_7.jpg'), alt: 'Honourees with their frames at Times Emerging Icons', title: 'The Emerging Icons', meta: 'The Times of India · 2019' },
   ],
 ];
 const ALL = SHOTS.flat();
@@ -69,13 +76,13 @@ function ParallaxGallery() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const a = useTransform(scrollYProgress, [0, 1], ['6%', reduce ? '6%' : '-14%']);
-  const b = useTransform(scrollYProgress, [0, 1], ['-4%', reduce ? '-4%' : '10%']);
-  const c = useTransform(scrollYProgress, [0, 1], ['10%', reduce ? '10%' : '-20%']);
+  const a = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['4%', '-9%']);
+  const b = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-5%', '2%']);
+  const c = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['6%', '-12%']);
   const still = useTransform(scrollYProgress, () => '0%');
   const desktop = useDesktop();
   return (
-    <div ref={ref} className="mt-6 overflow-hidden py-10">
+    <div ref={ref} className="mt-6 overflow-hidden py-10 lg:py-16">
       {desktop ? (
         <div className="grid grid-cols-3 gap-5">
           <Column shots={SHOTS[0]} y={a} offset={0} />
@@ -200,7 +207,7 @@ export default function Honours() {
         </div>
         <Reveal delay={0.2}>
           <p className="max-w-[44ch] text-muted">
-            From the Emerging Icon in 2019 to Trailblazers Tamil Nadu in 2026, the honours trace a steady climb, presented by The Times of India, News18, the Times Business Awards and the Retailers Association of India.
+            From the Emerging Icon in 2019 to Trailblazers Tamil Nadu in 2026, the honours trace a steady climb, presented by The Times of India, News18, the Times Business Awards, Realty Express and the Retailers Association of India.
           </p>
           <div className="mt-6 flex gap-10">
             <div>

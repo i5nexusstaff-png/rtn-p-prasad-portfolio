@@ -4,6 +4,7 @@ import { site, socials, waLink } from '../../data/company';
 import { useSmoothScroll } from '../../hooks/smoothScroll';
 import { navigate } from '../../lib/router';
 import { I5Mark } from '../ui/I5Logo';
+import SignOff from '../ui/SignOff';
 import { Magnetic, Reveal, SectionLabel, SplitWords } from '../ui/motion';
 import { GoldRule } from './shared';
 
@@ -114,8 +115,8 @@ export default function InvestorContact() {
         </div>
       </div>
 
-      <div className="relative mt-14 overflow-hidden" aria-hidden="true">
-        <p className="text-center font-display text-[15vw] leading-[0.85] font-semibold whitespace-nowrap text-transparent [-webkit-text-stroke:1px_rgba(81,65,59,0.14)]">{groupName}</p>
+      <div className="relative mt-14">
+        <SignOff phrases={[groupName]} className="text-[18vw] leading-[1.25] sm:text-[16vw]" />
       </div>
 
       <div className="gutter relative flex flex-col items-start justify-between gap-4 border-t border-line py-6 text-sm text-muted sm:flex-row sm:items-center">

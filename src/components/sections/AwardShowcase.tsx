@@ -1,13 +1,17 @@
-import { useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
+import { useEffect, useMemo, useRef, useState, type TouchEvent } from 'react';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion';
 import { Maximize2 } from 'lucide-react';
 import { awards, showcase, type Showpiece } from '../../data/awards';
-import { useDesktop } from '../../hooks/useMedia';
+import { useDesktop, useMedia } from '../../hooks/useMedia';
 import { useSmoothScroll } from '../../hooks/smoothScroll';
 import { useOverlays } from '../Overlays';
 import { EASE } from '../ui/motion';
 
 const N = showcase.length;
+/** Scroll distance per award, in svh: enough to rest on each one without making the section endless. */
+const STEP = 55;
+/** The same on phones and tablets, where a flick of the thumb covers less of the page. */
+const STEP_COMPACT = 42;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 function useOpenPiece() {
@@ -43,10 +47,10 @@ function Dust() {
 }
 
 /** One award on the stage. Its place, angle, depth and light all follow the scroll position `f`. */
-function Piece({ p, i, f, active, onSelect }: { p: Showpiece; i: number; f: MotionValue<number>; active: boolean; onSelect: () => void }) {
+function Piece({ p, i, f, active, compact, onSelect }: { p: Showpiece; i: number; f: MotionValue<number>; active: boolean; compact: boolean; onSelect: () => void }) {
   const x = useTransform(f, (v) => {
     const o = i - v;
-    const near = clamp(o, -1, 1) * 31;
+    const near = clamp(o, -1, 1) * (compact ? 50 : 31);
     const far = Math.sign(o) * Math.max(0, Math.abs(o) - 1) * 12;
     return `${near + far}vw`;
   });
@@ -54,6 +58,8 @@ function Piece({ p, i, f, active, onSelect }: { p: Showpiece; i: number; f: Moti
   const z = useTransform(f, (v) => -Math.min(Math.abs(i - v), 2.5) * 280);
   const scale = useTransform(f, (v) => 1 - Math.min(Math.abs(i - v), 2) * 0.06);
   const opacity = useTransform(f, (v) => clamp(1 - (Math.abs(i - v) - 1.7) * 0.9, 0, 1));
+  // pieces out of sight are not painted at all, which keeps phones smooth
+  const visibility = useTransform(opacity, (o) => (o === 0 ? 'hidden' : 'visible'));
   const dim = useTransform(f, (v) => Math.min(Math.abs(i - v), 1) * 0.6);
   const zIndex = useTransform(f, (v) => 50 - Math.round(Math.abs(i - v) * 10));
   // a band of light sweeps across each piece as it turns to face the viewer
@@ -66,12 +72,12 @@ function Piece({ p, i, f, active, onSelect }: { p: Showpiece; i: number; f: Moti
       data-cursor={active ? 'view' : undefined}
       aria-label={active ? `Open ${p.kind.toLowerCase()}: ${p.title}, ${p.by}` : `Show ${p.title}`}
       tabIndex={active ? 0 : -1}
-      className="absolute top-1/2 left-1/2 block -translate-x-1/2 -translate-y-[64%]"
-      style={{ x, rotateY, z, scale, opacity, zIndex, transformStyle: 'preserve-3d' }}
+      className={`absolute left-1/2 block -translate-x-1/2 ${compact ? 'top-[calc(50%-84px)] -translate-y-1/2' : 'top-1/2 -translate-y-[64%]'}`}
+      style={{ x, rotateY, z, scale, opacity, visibility, zIndex, transformStyle: 'preserve-3d' }}
     >
       <div
         className="award-reflect relative overflow-hidden rounded-[14px] bg-[#111] shadow-[0_50px_90px_-30px_rgba(0,0,0,0.85)] ring-1 ring-white/15"
-        style={{ width: `min(calc(50svh * ${p.ratio}), 36vw)`, aspectRatio: String(p.ratio) }}
+        style={{ width: compact ? `min(calc(min(44svh, 100svh - 350px) * ${p.ratio}), 76vw, 560px)` : `min(calc(50svh * ${p.ratio}), 36vw)`, aspectRatio: String(p.ratio) }}
       >
         <img src={p.src} alt={p.alt} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-cover select-none" />
         <motion.div aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent mix-blend-overlay" style={{ x: sheen }} />
@@ -85,7 +91,6 @@ function Caption({ p, i }: { p: Showpiece; i: number }) {
   const line = (delay: number) => ({
     initial: { y: '110%' },
     animate: { y: '0%', transition: { duration: 0.8, delay, ease: EASE } },
-    exit: { y: '-110%', transition: { duration: 0.35, ease: EASE } },
   });
   return (
     <div key={p.id}>
@@ -106,7 +111,7 @@ function Caption({ p, i }: { p: Showpiece; i: number }) {
         </motion.p>
       </div>
       <div className="overflow-hidden">
-        <motion.p {...line(0.15)} className="mt-3 text-sm text-muted">
+        <motion.p {...line(0.15)} className="mt-2 pr-16 text-sm text-muted max-lg:[@media(max-height:640px)]:hidden lg:mt-3 lg:pr-0">
           {p.honouree} · {p.when}
         </motion.p>
       </div>
@@ -114,9 +119,14 @@ function Caption({ p, i }: { p: Showpiece; i: number }) {
   );
 }
 
-/** Desktop: a pinned stage. Scrolling turns the awards past the viewer one by one, like pieces in a vitrine. */
-function Stage() {
+/**
+ * A pinned stage. Scrolling turns the awards past the viewer one by one, like pieces in a vitrine.
+ * `compact` is the phone and tablet arrangement: piece above, caption and thumbnails below, and a sideways swipe also turns it.
+ */
+function Stage({ compact }: { compact: boolean }) {
   const track = useRef<HTMLDivElement>(null);
+  const rail = useRef<HTMLUListElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const reduce = useReducedMotion();
   const { scrollTo } = useSmoothScroll();
   const open = useOpenPiece();
@@ -126,6 +136,7 @@ function Stage() {
   const f = reduce ? raw : smooth;
   const [active, setActive] = useState(0);
   useMotionValueEvent(f, 'change', (v) => setActive(clamp(Math.round(v), 0, N - 1)));
+  const thumb = compact ? 40 : 46;
   const bar = useTransform(scrollYProgress, [0.04, 0.96], [0, 1], { clamp: true });
 
   const goTo = (i: number) => {
@@ -136,8 +147,28 @@ function Stage() {
     scrollTo(top + run * (0.04 + (i / (N - 1)) * 0.92));
   };
 
+  // keep the current thumbnail in view where the rail is wider than the screen
+  useEffect(() => {
+    const el = rail.current;
+    const item = el?.children[active] as HTMLElement | undefined;
+    if (!compact || !el || !item) return;
+    el.scrollTo({ left: item.offsetLeft - (el.clientWidth - item.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+  }, [active, compact, reduce]);
+
+  const onTouchStart = (e: TouchEvent) => {
+    touch.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const from = touch.current;
+    touch.current = null;
+    if (!from) return;
+    const dx = e.changedTouches[0].clientX - from.x;
+    const dy = e.changedTouches[0].clientY - from.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(clamp(active + (dx < 0 ? 1 : -1), 0, N - 1));
+  };
+
   return (
-    <div ref={track} className="relative" style={{ height: `${N * 80 + 40}svh` }}>
+    <div ref={track} className="relative" style={{ height: `${N * (compact ? STEP_COMPACT : STEP) + 40}svh` }}>
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         {/* stage lighting */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: 'conic-gradient(from 180deg at 50% -8%, transparent 162deg, var(--glow) 176deg, rgba(240,222,212,0.14) 180deg, var(--glow) 184deg, transparent 198deg)' }} />
@@ -146,68 +177,61 @@ function Stage() {
         <Dust />
 
         {/* the pulse that answers each new piece */}
-        <AnimatePresence>
-          <motion.span
-            key={active}
-            aria-hidden="true"
-            className="pointer-events-none absolute top-[38%] left-1/2 h-[46svh] w-[46svh] -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent/40"
-            initial={{ scale: 0.7, opacity: 0.8 }}
-            animate={{ scale: 1.5, opacity: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.4, ease: EASE }}
-          />
-        </AnimatePresence>
+        <motion.span
+          key={active}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[38%] left-1/2 h-[46svh] w-[46svh] -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent/40"
+          initial={{ scale: 0.7, opacity: 0.8 }}
+          animate={{ scale: 1.5, opacity: 0 }}
+          transition={{ duration: 1.4, ease: EASE }}
+        />
 
         {/* the big index */}
-        <div aria-hidden="true" className="pointer-events-none absolute top-24 right-[4.5vw] text-right">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.span
-              key={active}
-              className="text-outline block font-display text-[clamp(6.5rem,14vw,14rem)] leading-[0.8] font-medium"
-              initial={{ y: 80, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -80, opacity: 0 }}
-              transition={{ duration: 0.7, ease: EASE }}
-            >
-              {String(active + 1).padStart(2, '0')}
-            </motion.span>
-          </AnimatePresence>
+        <div aria-hidden="true" className={`pointer-events-none absolute right-[4.5vw] text-right ${compact ? 'top-[88px]' : 'top-24'}`}>
+          <motion.span
+            key={active}
+            className="text-outline block font-display text-[clamp(5.5rem,14vw,14rem)] leading-[0.8] font-medium"
+            initial={{ y: 80, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            {String(active + 1).padStart(2, '0')}
+          </motion.span>
         </div>
 
-        <div className="absolute inset-0" style={{ perspective: 1500 }}>
+        <div className="absolute inset-0" style={{ perspective: compact ? 1000 : 1500, touchAction: compact ? 'pan-y' : undefined }} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           {showcase.map((p, i) => (
-            <Piece key={p.id} p={p} i={i} f={f} active={i === active} onSelect={() => (i === active ? open(p) : goTo(i))} />
+            <Piece key={p.id} p={p} i={i} f={f} active={i === active} compact={compact} onSelect={() => (i === active ? open(p) : goTo(i))} />
           ))}
         </div>
 
         {/* caption, rail */}
-        <div className="gutter absolute inset-x-0 bottom-0 z-[60] flex items-end justify-between gap-10 pb-10">
-          <div className="max-w-[34rem]" aria-live="polite">
-            <AnimatePresence mode="wait" initial={false}>
-              <Caption key={showcase[active].id} p={showcase[active]} i={active} />
-            </AnimatePresence>
-            <button type="button" onClick={() => open(showcase[active])} className="group mt-6 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-accent">
-              <Maximize2 size={14} aria-hidden="true" className="transition-transform duration-500 group-hover:scale-125" /> View full size
+        <div className="gutter pointer-events-none absolute inset-x-0 bottom-0 z-[60] flex flex-col gap-4 pb-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pb-10">
+          <div className="pointer-events-auto relative max-w-[34rem]" aria-live="polite">
+            {/* keyed, with no exit animation: waiting on one left the caption stuck on an old award after fast scrolling */}
+            <Caption key={showcase[active].id} p={showcase[active]} i={active} />
+            <button type="button" onClick={() => open(showcase[active])} className="group absolute top-0 right-0 inline-flex min-h-[44px] -translate-y-[10px] items-center gap-2 rounded-full border border-line bg-bg/70 px-4 text-sm backdrop-blur transition-colors hover:border-accent lg:static lg:mt-6 lg:min-h-0 lg:translate-y-0 lg:bg-transparent lg:py-2 lg:backdrop-blur-none">
+              <Maximize2 size={14} aria-hidden="true" className="transition-transform duration-500 group-hover:scale-125" /> {compact ? 'View' : 'View full size'}
             </button>
           </div>
-          <div className="mr-20 shrink-0">
-            <ul className="flex items-end gap-2.5" aria-label="Awards">
+          <div className="pointer-events-auto mr-[68px] min-w-0 lg:mr-20 lg:shrink-0">
+            <ul ref={rail} className="no-scrollbar relative flex items-end gap-2 overflow-x-auto px-0.5 pt-2.5 pb-0.5 lg:overflow-visible lg:p-0" aria-label="Awards">
               {showcase.map((p, i) => (
-                <li key={p.id}>
+                <li key={p.id} className="shrink-0">
                   <button
                     type="button"
                     onClick={() => goTo(i)}
                     aria-label={`Show ${p.title}`}
                     aria-current={i === active ? 'true' : undefined}
                     className={`block overflow-hidden rounded-lg ring-2 transition-all duration-500 ${i === active ? '-translate-y-2 ring-accent' : 'opacity-50 ring-transparent hover:opacity-90'}`}
-                    style={{ height: 56, width: 56 * Math.min(1.45, Math.max(0.6, p.ratio)) }}
+                    style={{ height: thumb, width: thumb * Math.min(1.45, Math.max(0.6, p.ratio)) }}
                   >
                     <img src={p.src} alt="" loading="lazy" className="h-full w-full object-cover" />
                   </button>
                 </li>
               ))}
             </ul>
-            <div className="mt-4 h-px w-full bg-line">
+            <div className="mt-3 h-px w-full bg-line lg:mt-4">
               <motion.div className="hand-stripe h-px origin-left" style={{ scaleX: bar }} />
             </div>
           </div>
@@ -217,7 +241,7 @@ function Stage() {
   );
 }
 
-/** Phones and tablets: a swipeable shelf; each piece swings round to face you as it enters. */
+/** Very short screens (a phone on its side), where the stage has no room: a swipeable shelf instead. */
 function Shelf() {
   const open = useOpenPiece();
   return (
@@ -233,7 +257,7 @@ function Shelf() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 1.1, ease: EASE, delay: i === 0 ? 0 : 0.05 }}
         >
-          <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-[24px] border border-line bg-surface p-5" style={{ background: 'radial-gradient(70% 60% at 50% 30%, var(--glow), transparent), var(--surface)' }}>
+          <div className="relative grid aspect-[4/5] grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[24px] border border-line bg-surface p-5" style={{ background: 'radial-gradient(70% 60% at 50% 30%, var(--glow), transparent), var(--surface)' }}>
             <img src={p.src} alt={p.alt} loading="lazy" className="max-h-full max-w-full rounded-lg object-contain shadow-[0_30px_60px_-25px_rgba(0,0,0,0.8)]" />
             <span className="absolute top-4 left-4 rounded-full bg-bg/80 px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] text-accent-text uppercase backdrop-blur">{p.kind}</span>
           </div>
@@ -248,9 +272,9 @@ function Shelf() {
 
 export default function AwardShowcase() {
   const desktop = useDesktop();
-  return desktop ? (
-    <Stage />
-  ) : (
+  const short = useMedia('(max-height: 520px)');
+  if (desktop || !short) return <Stage compact={!desktop} />;
+  return (
     <div className="gutter mt-12">
       <Shelf />
     </div>

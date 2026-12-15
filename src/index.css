@@ -208,6 +208,25 @@ html.lenis body {
   -webkit-text-stroke: 1px color-mix(in oklab, var(--fg) 22%, transparent);
 }
 
+/* closing lettering (SignOff): a light that travels from letter to letter, and the line beneath it */
+.sign-letter {
+  --sign-base: var(--accent);
+  --sign-hi: #d9ab96;
+  color: var(--sign-base);
+  animation: sign-light 5.5s ease-in-out infinite;
+}
+.espresso .sign-letter {
+  --sign-base: #c79c88;
+  --sign-hi: #fffaf6;
+}
+@keyframes sign-light {
+  0%, 30%, 100% { color: var(--sign-base); }
+  13% { color: var(--sign-hi); }
+}
+.sign-line {
+  background: linear-gradient(90deg, transparent, var(--accent) 25%, var(--accent) 75%, transparent);
+}
+
 .accent-gradient {
   background: linear-gradient(100deg, #e6c9ba 0%, #d6b5a5 40%, #b68b78 100%);
   -webkit-background-clip: text;

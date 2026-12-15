@@ -13,9 +13,28 @@ function graphemes(text: string) {
   return Seg ? Array.from(new Seg('ta', { granularity: 'grapheme' }).segment(text), (s) => s.segment) : Array.from(text);
 }
 
+/** Typing speed in ms: before the first letter, per letter, extra between words, and the pause to read it. */
+const PACE = {
+  first: { start: 350, letter: 130, word: 320, hold: 1100 },
+  again: { start: 150, letter: 80, word: 180, hold: 750 },
+};
+const runTime = (p: (typeof PACE)['first'], letters: number) => (p.start + p.letter * (letters - 1) + p.word + p.hold) / 1000;
+
+/** The typing cursor. Takes no width, so the line never shifts as it moves along. */
+function Caret({ blink }: { blink: boolean }) {
+  return (
+    <motion.span
+      className="absolute top-[0.22em] left-full ml-[0.06em] h-[1.05em] w-[3px] rounded-full bg-accent"
+      animate={{ opacity: blink ? [1, 0, 1] : 1 }}
+      transition={blink ? { duration: 0.8, repeat: Infinity } : { duration: 0 }}
+    />
+  );
+}
+
 /**
- * Opening page (about two seconds): the i5 hand draws itself while the Kural is typed out,
- * "Think High. Achieve High." settles beneath, then the page opens like a portal from the centre.
+ * Opening page (under four seconds, quicker on later visits in the same session): the i5 hand draws itself
+ * while the Kural is typed letter by letter, with a breath between its two words. "Think High. Achieve High."
+ * settles beneath, then the page opens like a portal from the centre. A tap or a key skips it.
  */
 export default function Loader({ onDone }: { onDone: () => void }) {
   // letters, grouped by word so a line never breaks inside a word; `i` is the typing order
@@ -24,6 +43,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
     return KURAL.split(' ').map((w) => graphemes(w).map((g) => ({ g, i: i++ })));
   }, []);
   const letters = useMemo(() => words.flat(), [words]);
+  const [typing, setTyping] = useState(false);
   const [visible, setVisible] = useState(true);
   const [typed, setTyped] = useState(0);
   const [out, setOut] = useState(false);
@@ -53,23 +73,53 @@ export default function Loader({ onDone }: { onDone: () => void }) {
       /* private mode */
     }
     document.documentElement.style.overflow = 'hidden';
-    const step = fast ? 35 : 55;
-    const start = fast ? 100 : 250;
-    const hold = fast ? 1300 : 2000;
-    const timers: number[] = letters.map((_, i) => window.setTimeout(() => setTyped(i + 1), start + i * step));
-    timers.push(
-      window.setTimeout(() => {
-        setOut(true);
-        document.documentElement.style.overflow = '';
-        onDone();
-        void animate(hole, 110, { duration: 1.15, ease: [0.7, 0, 0.2, 1] }).then(() => setVisible(false));
-      }, hold),
-    );
+    const pace = PACE[fast ? 'again' : 'first'];
+    const wordStarts = new Set(words.slice(1).map((w) => w[0].i));
+    let timer = 0;
+    let over = false;
+
+    const finish = () => {
+      if (over) return;
+      over = true;
+      window.clearTimeout(timer);
+      setOut(true);
+      document.documentElement.style.overflow = '';
+      onDone();
+      void animate(hole, 110, { duration: 1.15, ease: [0.7, 0, 0.2, 1] }).then(() => setVisible(false));
+    };
+    // each letter schedules the next, so a busy first second can delay the typing but never bunch it up
+    const type = (n: number) => {
+      setTyped(n);
+      if (n === letters.length) timer = window.setTimeout(finish, pace.hold);
+      else timer = window.setTimeout(() => type(n + 1), pace.letter + (wordStarts.has(n) ? pace.word : 0));
+    };
+    const begin = () => {
+      if (over) return;
+      window.clearTimeout(timer);
+      setTyping(true);
+      timer = window.setTimeout(() => type(1), pace.start);
+    };
+
+    // start once the Tamil typeface is in, so the letters don't change shape mid-word; never wait long for it
+    let begun = false;
+    const once = () => {
+      if (begun) return;
+      begun = true;
+      begin();
+    };
+    timer = window.setTimeout(once, 1200);
+    if (document.fonts?.load) document.fonts.load('600 40px "Noto Serif Tamil"', KURAL).then(once, once);
+
+    window.addEventListener('pointerdown', finish);
+    window.addEventListener('keydown', finish);
     return () => {
-      timers.forEach((t) => window.clearTimeout(t));
+      over = true;
+      window.clearTimeout(timer);
+      window.removeEventListener('pointerdown', finish);
+      window.removeEventListener('keydown', finish);
       document.documentElement.style.overflow = '';
     };
-  }, [onDone, fast, letters, hole]);
+  }, [onDone, fast, words, letters, hole]);
 
   const done = typed >= letters.length;
 
@@ -98,24 +148,17 @@ export default function Loader({ onDone }: { onDone: () => void }) {
               {words.map((w, wi) => (
                 <span key={wi} className="inline-block whitespace-nowrap">
                   {w.map(({ g, i }) => (
-                    <motion.span
+                    <span
                       key={i}
-                      className={`inline-block transition-colors duration-700 ${done ? 'text-fg' : 'text-accent'}`}
-                      initial={false}
-                      animate={i < typed ? { opacity: 1, y: 0, filter: 'blur(0px)' } : { opacity: 0, y: 6, filter: 'blur(4px)' }}
-                      transition={{ duration: 0.3, ease: EASE }}
+                      className={`relative inline-block transition-colors duration-500 ${i === typed - 1 && !done ? 'text-accent' : 'text-fg'}`}
                     >
-                      {g}
-                    </motion.span>
+                      <span className={i < typed ? '' : 'invisible'}>{g}</span>
+                      {i === typed - 1 && <Caret blink={done} />}
+                    </span>
                   ))}
                   {wi < words.length - 1 && <span className="inline-block w-[0.35em]" />}
                 </span>
               ))}
-              <motion.span
-                className="ml-1 inline-block h-[0.9em] w-[3px] translate-y-[0.12em] rounded-full bg-accent align-baseline"
-                animate={{ opacity: done ? [1, 0, 1] : 1 }}
-                transition={done ? { duration: 0.8, repeat: Infinity } : { duration: 0 }}
-              />
             </p>
 
             {/* the motto settles in once the line is typed */}
@@ -131,7 +174,7 @@ export default function Loader({ onDone }: { onDone: () => void }) {
             </motion.p>
           </motion.div>
 
-          <motion.div aria-hidden="true" className="hand-stripe absolute bottom-0 left-0 h-[3px] w-full origin-left" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: fast ? 1.3 : 2, ease: 'linear' }} />
+          <motion.div aria-hidden="true" className="hand-stripe absolute bottom-0 left-0 h-[3px] w-full origin-left" initial={{ scaleX: 0 }} animate={typing ? { scaleX: 1 } : {}} transition={{ duration: runTime(PACE[fast ? 'again' : 'first'], letters.length), ease: 'linear' }} />
         </motion.div>
       )}
       {/* a fine orange rim travelling with the edge of the portal */}

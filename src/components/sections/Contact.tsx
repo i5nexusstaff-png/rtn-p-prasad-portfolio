@@ -6,6 +6,7 @@ import { ventures } from '../../data/ventures';
 import { useSmoothScroll } from '../../hooks/smoothScroll';
 import { EASE, Magnetic, Reveal, SectionLabel } from '../ui/motion';
 import { I5Mark } from '../ui/I5Logo';
+import SignOff from '../ui/SignOff';
 import FounderSocials from '../ui/FounderSocials';
 
 const HEAD = ['Let’s', 'build', 'your'];
@@ -143,15 +144,14 @@ export default function Contact() {
       </div>
 
       {/* sign-off */}
-      <div className="relative mt-16 overflow-hidden" aria-hidden="true">
-        <p className="text-outline text-center text-[17vw] leading-[0.8] font-semibold tracking-[-0.03em] whitespace-nowrap transition-colors duration-700 hover:text-accent/80">Think high.</p>
+      <div className="relative mt-16">
+        <SignOff phrases={['Think High.', 'Achieve High.']} className="text-[15vw] leading-[1.15] sm:text-[8vw] sm:leading-[1.4]" />
       </div>
 
       <div className="gutter relative flex flex-col items-start justify-between gap-4 border-t border-line py-6 text-sm text-muted sm:flex-row sm:items-center">
         <p className="flex items-center gap-3">
           <I5Mark className="h-7 w-auto" />© {new Date().getFullYear()} {site.name} · {site.officialGroupName}
         </p>
-        <p className="font-serif text-base italic">{site.tagline}</p>
         <button type="button" onClick={() => scrollTo(0)} className="group inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 transition-colors hover:border-accent hover:text-fg">
           Back to top <ArrowUp size={14} className="transition-transform duration-500 group-hover:-translate-y-1" />
         </button>
