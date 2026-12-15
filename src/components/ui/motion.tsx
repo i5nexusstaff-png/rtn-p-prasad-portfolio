@@ -50,7 +50,7 @@ export function Reveal({ children, delay = 0, y = 32, className = '', as = 'div'
 
 /**
  * Headline whose words rise out of a mask, staggered, when scrolled into view.
- * Wrap words in underscores to set them as gilded italic accents: "Six companies. _One promise._"
+ * Wrap words in underscores to set them as gilded italic accents: "Eight companies. _One promise._"
  */
 export function SplitWords({ text, className = '', delay = 0, stagger = 0.06, as = 'h2' }: { text: string; className?: string; delay?: number; stagger?: number; as?: 'h1' | 'h2' | 'h3' | 'p' | 'span' }) {
   const ref = useRef<HTMLElement>(null);

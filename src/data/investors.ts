@@ -53,20 +53,21 @@ export const irHero = {
   /** Official facts shown along the bottom of the hero. */
   facts: [
     { label: 'Building since', value: '2010' },
-    { label: 'Group companies', value: '6' },
+    { label: 'Group companies', value: '8' },
     { label: 'Corporate office', value: 'Chennai' },
   ],
 };
 
 export type Vertical = {
-  id: 'housing' | 'builders' | 'global-city' | 'probridge' | 'sasa-digitals' | 'sasa-party-hall';
+  id: 'housing' | 'builders' | 'global-city' | 'probridge' | 'sasa-digitals' | 'sasa-party-hall' | 'jaidar' | 'icon-financial';
   name: string;
   tag: string;
   intro: string;
   activities: string[];
   strategic: string;
-  href: string;
-  hrefLabel: string;
+  /** The company's website; leave both out when it has none and its logo is shown without a link. */
+  href?: string;
+  hrefLabel?: string;
   image?: { src: string; alt: string };
   logo: string;
   /** Brand colour for the logo plaque; the i5 divisions take theirs from divisions.ts. */
@@ -148,13 +149,35 @@ export const verticals: Vertical[] = [
     logo: '/media/logo-sasa-party-hall.webp',
     hue: '#d4246e',
   },
+  {
+    id: 'jaidar',
+    name: 'Jaidar Real Estate',
+    tag: 'Real estate, Dubai',
+    intro: 'The group’s real estate company in Dubai, UAE.',
+    activities: ['Real estate'],
+    strategic: 'The group’s real estate company in Dubai.',
+    href: 'https://www.jaidar.ae/binghatti',
+    hrefLabel: 'jaidar.ae',
+    logo: '/media/logo-jaidar.webp',
+    hue: '#d9a514',
+  },
+  {
+    id: 'icon-financial',
+    name: 'Icon Financial Solutions',
+    tag: 'Financial solutions',
+    intro: 'Financial solutions made simple, secure and smart.',
+    activities: ['Financial solutions'],
+    strategic: 'The group’s financial solutions company.',
+    logo: '/media/logo-icon-financial.webp',
+    hue: '#1c8f2a',
+  },
 ];
 
 /** "Built on Trust. Driven by Vision." Each line restates an official fact; no new claims. */
 export const strengths = [
   { icon: 'compass', title: 'Leadership and entrepreneurial vision', text: 'Founded and led by Rtn. P. Prasad, who grew the group from low-cost plots on Chennai’s outskirts into a multi-location real estate brand.' },
   { icon: 'building', title: 'Real estate industry experience', text: 'Building since 2010 and formally incorporated in 2015, with projects across Chennai and Tamil Nadu, from ECR and OMR to Oragadam and Maduranthakam.' },
-  { icon: 'layers', title: 'Six group companies', text: 'Land development, construction and a flagship plotted community, supported by a property channel partner, a digital marketing agency and an event venue.' },
+  { icon: 'layers', title: 'Eight group companies', text: 'Land development, construction and a flagship plotted community, supported by a property channel partner, a digital marketing agency, an event venue, a Dubai real estate company and a financial solutions company.' },
   { icon: 'users', title: 'Customer-focused development', text: about.commitment },
   { icon: 'route', title: 'Strategic growth opportunities', text: 'Active along Chennai’s southern growth corridors, including the GST Road corridor that is home to i5 Global City.' },
   { icon: 'trending', title: 'Long-term business expansion', text: 'A published ambition to rank among Tamil Nadu’s leading real estate brands by 2035, and India’s by 2045.' },
@@ -296,7 +319,7 @@ export const governance = [
   { id: 'corporate', title: 'Corporate information', status: 'published' as const, text: `${site.legalName}. Established in 2010, formally incorporated in 2015. Corporate office in Valasaravakkam, Chennai.`, link: { label: 'About the company', href: SOURCES.about } },
   { id: 'profile', title: 'Company profile', status: 'published' as const, text: about.intro, link: { label: 'i5housing.com/about', href: SOURCES.about } },
   { id: 'leadership', title: 'Leadership', status: 'published' as const, text: `${md.name}, ${md.title}. i5 Builders is led by its Managing Director, Mr. Hari Babu.`, link: { label: 'Leadership profile', href: SOURCES.md } },
-  { id: 'structure', title: 'Business structure', status: 'published' as const, text: 'Six group companies. Real estate: i5 Housing & Properties (land development and sales), i5 Builders (construction) and i5 Global City (flagship plotted development). Sister companies: Probridge (property channel partner), SASA Digitals (digital marketing) and SASA Party Hall (event venue).', link: null },
+  { id: 'structure', title: 'Business structure', status: 'published' as const, text: 'Eight group companies. Real estate: i5 Housing & Properties (land development and sales), i5 Builders (construction) and i5 Global City (flagship plotted development). Sister companies: Probridge (property channel partner), SASA Digitals (digital marketing), SASA Party Hall (event venue), Jaidar Real Estate (real estate in Dubai, UAE) and Icon Financial Solutions (financial solutions).', link: null },
   { id: 'compliance', title: 'Compliance information', status: 'pending' as const, text: 'Project approvals (DTCP / CMDA and RERA) are stated on each project’s official page. A consolidated list with registration numbers will be added here once verified.', link: null },
   { id: 'policies', title: 'Policies', status: 'pending' as const, text: 'Corporate policies will be published here once approved. Enquiries sent through this page are used only to respond to you.', link: null },
   { id: 'financials', title: 'Financial information', status: 'pending' as const, text: 'Financial information will be published here only when it has been officially approved for publication.', link: null },

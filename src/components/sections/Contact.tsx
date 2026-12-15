@@ -127,11 +127,17 @@ export default function Contact() {
         <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
           <p className="font-mono text-[11px] tracking-[0.2em] text-muted uppercase">The i5 Group of Companies</p>
           <div className="flex flex-wrap items-center gap-3">
-            {ventures.map((d) => (
-              <a key={d.id} href={d.website.href} target="_blank" rel="noreferrer" aria-label={`${d.name} website`} className="grid h-14 w-20 place-items-center rounded-xl bg-white p-1.5 transition-transform duration-500 hover:-translate-y-1">
-                <img src={d.logo} alt="" referrerPolicy="no-referrer" loading="lazy" className="max-h-full max-w-full object-contain" />
-              </a>
-            ))}
+            {ventures.map((d) =>
+              d.website ? (
+                <a key={d.id} href={d.website.href} target="_blank" rel="noreferrer" aria-label={`${d.name} website`} className="grid h-14 w-20 grid-rows-[minmax(0,1fr)] place-items-center rounded-xl bg-white p-1.5 transition-transform duration-500 hover:-translate-y-1">
+                  <img src={d.logo} alt="" referrerPolicy="no-referrer" loading="lazy" className="max-h-full max-w-full object-contain" />
+                </a>
+              ) : (
+                <span key={d.id} className="grid h-14 w-20 grid-rows-[minmax(0,1fr)] place-items-center rounded-xl bg-white p-1.5">
+                  <img src={d.logo} alt={d.name} loading="lazy" className="max-h-full max-w-full object-contain" />
+                </span>
+              ),
+            )}
           </div>
         </div>
       </div>

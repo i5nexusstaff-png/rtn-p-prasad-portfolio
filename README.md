@@ -15,7 +15,7 @@ The motion language follows the `theme_changing_portfolio` reference: loader, gi
 | Hero | `src/components/sections/Hero.tsx` | letter-by-letter name, portrait reveal + 3D tilt, drawn arch, cursor-lit blueprint grid |
 | Founder | `src/components/sections/About.tsx` | red-carpet film (`public/media/prasad-walk.mp4`, plays only on screen), scroll-read paragraph, counters, velocity marquee |
 | Vision 2045 | `src/components/sections/Vision.tsx` | pinned, ink-fill headline and timeline rail |
-| Ventures | `src/components/sections/Ventures.tsx` | i5 mark branching to three logo tiles; each tile links to that company's website |
+| Ventures | `src/components/sections/Ventures.tsx` | i5 mark branching to the eight group companies (`src/data/ventures.ts`); each tile links to that company's website, if it has one |
 | Projects | `src/components/sections/Projects.tsx` | pinned horizontal scroll, detail drawer |
 | Hall of Honours | `src/components/sections/Honours.tsx`, `AwardShowcase.tsx` | pinned 3D stage of the award pieces (trophy, certificates, plaque), then the parallax wall of ceremony photos and the award list |
 | Journey | `src/components/sections/Journey.tsx` | scroll-drawn timeline |

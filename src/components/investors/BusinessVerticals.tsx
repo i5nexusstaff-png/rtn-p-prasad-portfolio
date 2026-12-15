@@ -5,9 +5,20 @@ import { groupName, verticals, type Vertical } from '../../data/investors';
 import { EASE, Reveal } from '../ui/motion';
 import { IrHeading } from './shared';
 
-/** One company as its logo alone, set on an ivory plaque; the whole plaque opens the company's website. */
+/** One company as its logo alone, set on an ivory plaque; the whole plaque opens the company's website, when it has one. */
 function LogoPlaque({ v, i }: { v: Vertical; i: number }) {
   const hue = v.hue ?? divisionById(v.id as DivisionId).hue;
+  const Plaque = v.href ? 'a' : 'div';
+  const link = v.href
+    ? {
+        href: v.href,
+        target: '_blank',
+        rel: 'noreferrer',
+        'data-cursor': 'link',
+        'aria-label': `${v.name}: visit ${v.hrefLabel} (opens in a new tab)`,
+        title: `Visit ${v.name}`,
+      }
+    : {};
   return (
     <motion.li
       initial={{ opacity: 0, y: 50, scale: 0.96 }}
@@ -16,13 +27,8 @@ function LogoPlaque({ v, i }: { v: Vertical; i: number }) {
       transition={{ duration: 1.1, delay: 0.15 + i * 0.14, ease: EASE }}
       className="list-none"
     >
-      <a
-        href={v.href}
-        target="_blank"
-        rel="noreferrer"
-        data-cursor="link"
-        aria-label={`${v.name}: visit ${v.hrefLabel} (opens in a new tab)`}
-        title={`Visit ${v.name}`}
+      <Plaque
+        {...link}
         className="group relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[16px] sm:rounded-[22px] bg-white shadow-[0_24px_50px_-30px_rgba(81,65,59,0.35),inset_0_0_0_1px_rgba(201,160,140,0.3)] transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-2 hover:shadow-[0_45px_80px_-35px_rgba(81,65,59,0.5),0_0_0_1px_rgba(201,160,140,0.75)] focus-visible:-translate-y-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c6452]"
         style={{ ['--hue' as string]: hue }}
       >
@@ -38,11 +44,11 @@ function LogoPlaque({ v, i }: { v: Vertical; i: number }) {
           alt={`${v.name} logo`}
           referrerPolicy="no-referrer"
           loading="lazy"
-          className="relative max-h-[64%] max-w-[78%] object-contain mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-7 group-hover:scale-[0.94] group-focus-visible:-translate-y-7 group-focus-visible:scale-[0.94]"
+          className={`relative max-h-[64%] max-w-[78%] object-contain mix-blend-multiply transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${v.href ? 'group-hover:-translate-y-7 group-hover:scale-[0.94] group-focus-visible:-translate-y-7 group-focus-visible:scale-[0.94]' : 'group-hover:scale-[1.04]'}`}
         />
 
         {/* "visit" bar that rises on hover / focus */}
-        <span
+        {v.href && <span
           aria-hidden="true"
           className="absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-between border-t border-[#c9a08c]/40 pt-2 text-[10px] sm:inset-x-5 sm:bottom-5 sm:pt-3 sm:text-[11px] font-semibold tracking-[0.2em] text-[#51413b] uppercase opacity-0 transition-[opacity,transform] duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
         >
@@ -50,10 +56,10 @@ function LogoPlaque({ v, i }: { v: Vertical; i: number }) {
           <span className="grid h-8 w-8 place-items-center rounded-full bg-[#8c6452] text-white transition-transform duration-500 group-hover:rotate-45">
             <ArrowUpRight size={14} />
           </span>
-        </span>
+        </span>}
         {/* brand colour underline */}
         <span aria-hidden="true" className="absolute inset-x-10 bottom-0 h-[3px] origin-center scale-x-0 rounded-t-full bg-[color:var(--hue)] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100" />
-      </a>
+      </Plaque>
     </motion.li>
   );
 }
@@ -65,8 +71,8 @@ export default function BusinessVerticals() {
         <IrHeading index="01" label="Corporate Overview" text="One Vision. _Multiple Growth_ Opportunities." id="ir-overview-title" />
         <Reveal delay={0.15}>
           <p className="max-w-[52ch] text-[17px] leading-relaxed text-muted">
-            {groupName} brings together land development, construction and a flagship plotted community, alongside a property channel partner, digital marketing and an event venue, so one group can take a customer from an approved plot to a finished home. Each business is
-            run through its own website and team.
+            {groupName} brings together land development, construction and a flagship plotted community, alongside a property channel partner, digital marketing, an event venue, a Dubai real estate company and financial solutions, so one group can take a customer from an approved plot to a finished home. Each business is
+            run by its own team.
           </p>
         </Reveal>
       </div>
@@ -89,7 +95,7 @@ export default function BusinessVerticals() {
             </p>
           </div>
 
-          <ul className="relative mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:mt-10 lg:grid-cols-3 lg:gap-7">
+          <ul className="relative mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:mt-10 lg:grid-cols-4 lg:gap-6">
             {verticals.map((v, i) => (
               <LogoPlaque key={v.id} v={v} i={i} />
             ))}

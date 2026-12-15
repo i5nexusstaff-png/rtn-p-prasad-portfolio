@@ -1,19 +1,19 @@
 import { divisions } from './divisions';
 
-/** One logo tile in "The Group": every company under the i5 Group, each linking to its own website. */
+/** One logo tile in "The Group": every company under the i5 Group, linking to its own website where it has one. */
 export type Venture = {
   id: string;
   name: string;
   /** One line for the logo tile. */
   oneLine: string;
-  /** Where the logo tile leads. */
-  website: { href: string; label: string };
+  /** Where the logo tile leads. Leave out for a company without a website: its tile is then not a link. */
+  website?: { href: string; label: string };
   /** Brand colour used on the tile. */
   hue: string;
   logo: string;
 };
 
-/** Sister companies outside the i5 real-estate divisions. Descriptions follow each company's own website. */
+/** Sister companies outside the i5 real-estate divisions. Descriptions follow each company's own website or logo. */
 const sisterCompanies: Venture[] = [
   {
     id: 'probridge',
@@ -38,6 +38,21 @@ const sisterCompanies: Venture[] = [
     website: { href: 'https://www.sasapartyhall.com/', label: 'sasapartyhall.com' },
     hue: '#d4246e',
     logo: '/media/logo-sasa-party-hall.webp',
+  },
+  {
+    id: 'jaidar',
+    name: 'Jaidar Real Estate',
+    oneLine: 'The group’s real estate company in Dubai, UAE.',
+    website: { href: 'https://www.jaidar.ae/binghatti', label: 'jaidar.ae' },
+    hue: '#d9a514',
+    logo: '/media/logo-jaidar.webp',
+  },
+  {
+    id: 'icon-financial',
+    name: 'Icon Financial Solutions',
+    oneLine: 'Financial solutions made simple, secure and smart.',
+    hue: '#1c8f2a',
+    logo: '/media/logo-icon-financial.webp',
   },
 ];
 
