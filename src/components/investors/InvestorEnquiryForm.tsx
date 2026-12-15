@@ -21,6 +21,7 @@ import { rememberSent, sentBefore, submitEnquiry } from '../../lib/investor/subm
 import { useTheme } from '../../lib/theme';
 import { irContact } from '../../data/investors';
 import { Reveal } from '../ui/motion';
+import AlreadySentPopup from './AlreadySentPopup';
 import HandshakeStage, { type StageStatus } from './HandshakeStage';
 import { warmHandshake } from './HandshakeVideo';
 import Turnstile, { TURNSTILE_SITE_KEY } from './Turnstile';
@@ -71,8 +72,9 @@ export default function InvestorEnquiryForm() {
   const [serverError, setServerError] = useState('');
   const [reference, setReference] = useState('');
   const [lastSent, setLastSent] = useState<{ name: string; reference: string } | null>(null);
-  /** Set when this email address has already sent an enquiry: shown in the form instead of sending again. */
+  /** Set when this email address has already sent an enquiry: noted in the form, and in a popup until it is closed. */
   const [duplicate, setDuplicate] = useState<{ email: string; reference: string } | null>(null);
+  const [popup, setPopup] = useState(false);
   const [token, setToken] = useState('');
   const [tsReset, setTsReset] = useState(0);
   const [highlight, setHighlight] = useState(false);
@@ -104,6 +106,18 @@ export default function InvestorEnquiryForm() {
       return next;
     });
   }, [touched]);
+
+  const showAlreadySent = (reference: string) => {
+    setDuplicate({ email: values.email.trim().toLowerCase(), reference: reference === '-' ? '' : reference });
+    setPopup(true);
+  };
+
+  // tell a returning visitor as soon as they leave the email field, before they fill in the rest again
+  const blurEmail = () => {
+    blur('email');
+    const earlier = sentBefore(values.email);
+    if (earlier && duplicate?.email !== values.email.trim().toLowerCase()) showAlreadySent(earlier);
+  };
 
   const blur = (name: FieldName) => {
     setTouched((t) => ({ ...t, [name]: true }));
@@ -138,8 +152,8 @@ export default function InvestorEnquiryForm() {
       startedAt.current = Date.now();
     } else if (result.duplicate) {
       rememberSent(values.email, '-');
-      setDuplicate({ email: values.email.trim().toLowerCase(), reference: '' });
       setStage(null);
+      showAlreadySent('-');
     } else {
       setServerError(result.message);
       if (result.fieldErrors) setErrors(result.fieldErrors);
@@ -167,7 +181,7 @@ export default function InvestorEnquiryForm() {
     // one enquiry per email address; a failed attempt is never recorded, so it can be sent again
     const earlier = sentBefore(values.email);
     if (earlier) {
-      setDuplicate({ email: values.email.trim().toLowerCase(), reference: earlier === '-' ? '' : earlier });
+      showAlreadySent(earlier);
       return;
     }
     if (TURNSTILE_SITE_KEY && !token) {
@@ -184,6 +198,11 @@ export default function InvestorEnquiryForm() {
       const firstBad = FIELD_ORDER.find((f) => errors[f]);
       window.setTimeout(() => document.getElementById(firstBad ? `ir-${firstBad}` : 'ir-submit')?.focus(), 50);
     }
+  };
+
+  const closePopup = () => {
+    setPopup(false);
+    window.setTimeout(() => document.getElementById('ir-email')?.focus({ preventScroll: true }), 50);
   };
 
   const aria = (name: FieldName) => ({
@@ -267,7 +286,7 @@ export default function InvestorEnquiryForm() {
                           (reference <strong className="font-semibold tabular-nums">{duplicate.reference}</strong>)
                         </>
                       )}
-                      . Our Investor Relations team will contact you shortly. To add anything, call{' '}
+                      . Please wait, our MD will reply and talk to you. To add anything, call{' '}
                       <a href={irContact.phone.href} className="font-semibold underline underline-offset-2">
                         {irContact.phone.label}
                       </a>
@@ -291,7 +310,7 @@ export default function InvestorEnquiryForm() {
               </Field>
 
               <Field id="ir-email" label="Email address" required error={errors.email} className="sm:col-span-2">
-                <input id="ir-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={254} placeholder="name@example.com" className="ir-field" value={values.email} onChange={(e) => set('email', e.target.value)} onBlur={() => blur('email')} {...aria('email')} required />
+                <input id="ir-email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={254} placeholder="name@example.com" className="ir-field" value={values.email} onChange={(e) => set('email', e.target.value)} onBlur={blurEmail} {...aria('email')} required />
               </Field>
 
               <Field id="ir-countryCode" label="Country code" required error={errors.countryCode}>
@@ -474,6 +493,7 @@ export default function InvestorEnquiryForm() {
           />
         )}
       </AnimatePresence>
+      <AnimatePresence>{popup && duplicate && <AlreadySentPopup key="already-sent" name={values.fullName} reference={duplicate.reference} onClose={closePopup} />}</AnimatePresence>
     </section>
   );
 }
