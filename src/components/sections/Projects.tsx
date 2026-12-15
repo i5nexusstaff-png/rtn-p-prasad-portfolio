@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight, Download, MapPin, X } from 'lucide-react';
+import { verifiedStats } from '../../data/company';
 import { completedArchive, projects, type Project } from '../../data/projects';
 import { useScrollLock } from '../../hooks/smoothScroll';
 import { useDesktop } from '../../hooks/useMedia';
@@ -9,6 +10,9 @@ import { EASE, Img, Reveal, SectionLabel, SplitWords } from '../ui/motion';
 import VelocityMarquee from '../ui/VelocityMarquee';
 
 const showcase = projects.filter((p) => p.image && p.status !== 'completed');
+/** The group's own figure, shared with the "By the numbers" section; the archive below names only some of them. */
+const completedStat = verifiedStats.find((s) => s.label === 'completed projects');
+const COMPLETED = completedStat ? `${completedStat.value}${completedStat.suffix}` : `${completedArchive.length}+`;
 const STATUS: Record<Project['status'], string> = { ongoing: 'Now selling', upcoming: 'Upcoming', completed: 'Completed' };
 
 function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: () => void }) {
@@ -206,7 +210,7 @@ export default function Projects() {
       <Reveal delay={0.2} className="mt-8 max-w-[40ch] text-muted lg:mt-0">
         <p>
           DTCP / CMDA and RERA-approved plots, villas, apartments and farmland from ECR and OMR to Oragadam and Maduranthakam. {showcase.length} featured communities, and{' '}
-          {completedArchive.length + projects.filter((p) => p.status === 'completed').length}+ completed.
+          {COMPLETED} completed.
         </p>
         {horizontal && <p className="mt-6 font-mono text-[11px] tracking-[0.2em] text-faint uppercase">Keep scrolling →</p>}
       </Reveal>
