@@ -72,7 +72,7 @@ export default function InvestorEnquiryForm() {
   const [serverError, setServerError] = useState('');
   const [reference, setReference] = useState('');
   const [lastSent, setLastSent] = useState<{ name: string; reference: string } | null>(null);
-  /** Set when this email address has already sent an enquiry: noted in the form, and in a popup until it is closed. */
+  /** Set when this email address has already sent an enquiry: shown in a popup instead of sending again. */
   const [duplicate, setDuplicate] = useState<{ email: string; reference: string } | null>(null);
   const [popup, setPopup] = useState(false);
   const [token, setToken] = useState('');
@@ -267,30 +267,6 @@ export default function InvestorEnquiryForm() {
                     <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#4f8f36]" aria-hidden="true" />
                     <span>
                       Thank you, {lastSent.name.split(' ')[0]}. Your enquiry was received (reference <strong className="font-semibold tabular-nums">{lastSent.reference}</strong>). Our Investor Relations team will contact you shortly.
-                    </span>
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <AnimatePresence>
-              {duplicate && showDuplicate && (
-                <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
-                  <p role="status" className="mb-6 flex items-start gap-3 rounded-2xl border border-[#c9a08c]/40 bg-[#c9a08c]/12 p-4 text-[14px] leading-snug">
-                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-[#8c6452]" aria-hidden="true" />
-                    <span>
-                      We have already received an enquiry from <strong className="font-semibold break-all">{duplicate.email}</strong>
-                      {duplicate.reference && (
-                        <>
-                          {' '}
-                          (reference <strong className="font-semibold tabular-nums">{duplicate.reference}</strong>)
-                        </>
-                      )}
-                      . Please wait, our MD will reply and talk to you. To add anything, call{' '}
-                      <a href={irContact.phone.href} className="font-semibold underline underline-offset-2">
-                        {irContact.phone.label}
-                      </a>
-                      .
                     </span>
                   </p>
                 </motion.div>

@@ -1,6 +1,6 @@
-import { useEffect, useRef, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Phone, X } from 'lucide-react';
+import { Check, Copy, MessageCircle, Phone, X } from 'lucide-react';
 import { useScrollLock } from '../../hooks/smoothScroll';
 import { irContact } from '../../data/investors';
 import { waLink } from '../../data/company';
@@ -29,6 +29,7 @@ export default function AlreadySentPopup({ name, reference, onClose }: { name: s
   useScrollLock(true);
   const dialog = useRef<HTMLDivElement>(null);
   const primary = useRef<HTMLButtonElement>(null);
+  const [copied, setCopied] = useState(false);
   useEffect(() => primary.current?.focus({ preventScroll: true }), []);
 
   const onKey = (e: KeyboardEvent) => {
@@ -42,6 +43,16 @@ export default function AlreadySentPopup({ name, reference, onClose }: { name: s
     if (document.activeElement === edge) {
       e.preventDefault();
       (e.shiftKey ? f[f.length - 1] : f[0]).focus();
+    }
+  };
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(reference);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard blocked: the reference stays visible to copy by hand */
     }
   };
 
@@ -136,9 +147,18 @@ export default function AlreadySentPopup({ name, reference, onClose }: { name: s
         </ol>
 
         {reference && (
-          <motion.p {...rise(0.9)} className="relative mt-6 text-[13px] text-muted">
-            Your reference: <strong className="font-semibold tracking-wider text-fg tabular-nums">{reference}</strong>
-          </motion.p>
+          <motion.div {...rise(0.9)} className="relative mt-6 flex items-center justify-between gap-2 rounded-2xl border border-dashed border-[#c9a08c] bg-[#c9a08c]/12 py-2.5 pr-2.5 pl-4 text-left">
+            <p>
+              <span className="block text-[12px] text-muted">
+                <span aria-hidden="true">🎫</span> Your reference ID
+              </span>
+              <strong className="mt-0.5 block text-[15px] leading-tight font-semibold tracking-wide sm:text-[18px] sm:tracking-wider whitespace-nowrap tabular-nums">{reference}</strong>
+            </p>
+            <button type="button" onClick={copy} aria-label={copied ? 'Reference ID copied' : 'Copy reference ID'} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-[#8c6452]/12 px-3 text-[13px] font-semibold text-[#8c6452] transition-colors hover:bg-[#8c6452]/20">
+              {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+              {copied ? 'Copied' : 'Copy'}
+            </button>
+          </motion.div>
         )}
 
         <motion.div {...rise(0.95)} className="relative mt-6">
