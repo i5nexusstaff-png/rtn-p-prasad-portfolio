@@ -62,7 +62,7 @@ export default function Spotlight() {
         </Reveal>
         <Reveal delay={0.15}>
           <Tilt className="h-full rounded-[24px]">
-            <article className="relative h-full min-h-[360px] overflow-hidden rounded-[24px] sm:min-h-[420px] border border-line bg-surface">
+            <article className="relative h-full min-h-[260px] overflow-hidden rounded-[24px] sm:min-h-[420px] border border-line bg-surface">
               <Img src={partnership.image.src} alt={partnership.image.alt} className="absolute inset-0 h-full w-full object-cover object-top" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6 md:p-8">

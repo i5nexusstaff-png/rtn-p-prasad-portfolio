@@ -57,7 +57,7 @@ export default function CorporateRoadmap() {
                 {!s.future && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
               </span>
               <p className={`font-display text-3xl font-semibold ${s.future ? 'text-accent-text' : ''}`}>{s.year}</p>
-              <p className="mt-1 text-[15px] font-semibold">{s.title}</p>
+              <p className="mt-1 text-[14px] md:text-[15px] font-semibold">{s.title}</p>
               <p className="mt-1 text-[14px] leading-relaxed text-muted">{s.text}</p>
             </motion.li>
           ))}

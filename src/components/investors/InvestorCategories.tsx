@@ -16,7 +16,7 @@ function CardScene({ category }: { category: keyof typeof SCENES }) {
     <>
       <div aria-hidden="true" className="absolute inset-0" style={{ background: 'radial-gradient(120% 70% at 50% 0%, #fbefe8 0%, #fdf9f4 55%, #ffffff 100%)' }} />
       <div aria-hidden="true" className="blueprint absolute inset-0 [--grid:rgba(81,65,59,0.045)] [mask-image:linear-gradient(180deg,#000_40%,transparent_75%)]" />
-      <div ref={ref} aria-hidden="true" className="relative min-h-[230px] flex-1 transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]">
+      <div ref={ref} aria-hidden="true" className="relative min-h-[190px] md:min-h-[230px] flex-1 transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]">
         <div className="absolute inset-0 px-4 pt-6">
           <Scene play={inView && !reduce} />
         </div>
@@ -31,7 +31,7 @@ export default function InvestorCategories() {
     <section id="ir-categories" aria-labelledby="ir-categories-title" className="gutter relative py-24 md:py-32">
       <IrHeading index="03" label="Who We Work With" text="Find Your Place in _Our Growth._" id="ir-categories-title" align="center" className="mx-auto" />
       <Reveal delay={0.1}>
-        <p className="mx-auto mt-6 max-w-[56ch] text-center text-[17px] leading-relaxed text-muted">
+        <p className="mx-auto mt-6 max-w-[56ch] text-center text-[15px] md:text-[17px] leading-relaxed text-muted">
           Choose the path that describes you. Each one opens the enquiry form with your category already selected.
         </p>
       </Reveal>
@@ -50,15 +50,15 @@ export default function InvestorCategories() {
               className={i === 2 ? 'md:col-span-2 lg:col-span-1' : ''}
             >
               <Tilt max={5} className="h-full rounded-[26px]">
-                <article className="ir-spot group relative flex h-full min-h-[560px] flex-col justify-end overflow-hidden rounded-[26px] border border-line bg-white text-fg shadow-[0_30px_70px_-50px_rgba(81,65,59,0.45)] transition-[border-color,box-shadow] duration-700 hover:border-[#c9a08c]/70 hover:shadow-[0_50px_90px_-50px_rgba(81,65,59,0.55)]">
+                <article className="ir-spot group relative flex h-full min-h-[420px] md:min-h-[560px] flex-col justify-end overflow-hidden rounded-[26px] border border-line bg-white text-fg shadow-[0_30px_70px_-50px_rgba(81,65,59,0.45)] transition-[border-color,box-shadow] duration-700 hover:border-[#c9a08c]/70 hover:shadow-[0_50px_90px_-50px_rgba(81,65,59,0.55)]">
                   <CardScene category={c.category} />
                   <span aria-hidden="true" className="ir-goldline absolute inset-x-8 top-0 h-px origin-center scale-x-0 transition-transform duration-700 group-hover:scale-x-100" />
                   <div className="relative p-7 pt-2">
                     <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#8c6452] text-white shadow-[0_14px_30px_-10px_rgba(140,100,82,0.9)] transition-transform duration-700 group-hover:rotate-[-8deg] group-hover:scale-105">
                       <Icon size={24} aria-hidden="true" />
                     </span>
-                    <h3 className="mt-6 text-[2rem] leading-tight font-semibold">{c.title}</h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-muted">{c.text}</p>
+                    <h3 className="mt-4 text-[1.8rem] leading-tight md:mt-6 md:text-[2rem] font-semibold">{c.title}</h3>
+                    <p className="mt-3 text-[14px] md:text-[15px] leading-relaxed text-muted">{c.text}</p>
                     <button
                       type="button"
                       onClick={() => startEnquiry({ category: c.category })}
@@ -75,7 +75,7 @@ export default function InvestorCategories() {
         })}
       </div>
       <Reveal>
-        <p className="mt-8 text-center text-[15px] text-muted">
+        <p className="mt-8 text-center text-[14px] md:text-[15px] text-muted">
           Representing an institution?{' '}
           <button type="button" onClick={() => startEnquiry({ category: 'institutional', interests: ['corporate'] })} className="font-semibold text-accent-text underline decoration-1 underline-offset-4 hover:decoration-2">
             Send an institutional enquiry

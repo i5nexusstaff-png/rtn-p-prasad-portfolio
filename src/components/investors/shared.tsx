@@ -115,6 +115,6 @@ export function useEnquiry() {
 
 /** Primary and secondary pill buttons in the investor palette. */
 export const btnPrimary =
-  'ir-shine group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#8c6452] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_18px_40px_-18px_rgba(140,100,82,0.95)] transition-[background-color,transform] duration-300 hover:bg-[#6e5248] active:scale-[0.98]';
+  'ir-shine group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#8c6452] px-7 py-3.5 text-[14px] md:text-[15px] font-semibold text-white shadow-[0_18px_40px_-18px_rgba(140,100,82,0.95)] transition-[background-color,transform] duration-300 hover:bg-[#6e5248] active:scale-[0.98]';
 export const btnGhost =
-  'group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-line px-7 py-3.5 text-[15px] font-semibold transition-colors duration-300 hover:border-accent hover:text-accent-text';
+  'group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-line px-7 py-3.5 text-[14px] md:text-[15px] font-semibold transition-colors duration-300 hover:border-accent hover:text-accent-text';

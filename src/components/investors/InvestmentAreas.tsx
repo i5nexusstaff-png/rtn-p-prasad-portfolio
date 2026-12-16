@@ -15,7 +15,7 @@ export default function InvestmentAreas() {
       <div className="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr]">
         <IrHeading index="05" label="Areas of Interest" text="Where You Can _Explore_ With Us." id="ir-areas-title" />
         <Reveal delay={0.1}>
-          <p className="max-w-[50ch] text-[17px] leading-relaxed text-muted">Tell us what interests you. Select an area to start an enquiry about it.</p>
+          <p className="max-w-[50ch] text-[15px] md:text-[17px] leading-relaxed text-muted">Tell us what interests you. Select an area to start an enquiry about it.</p>
         </Reveal>
       </div>
 

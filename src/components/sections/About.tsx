@@ -159,7 +159,7 @@ export default function About() {
             className="mt-12 max-w-[60ch] text-[clamp(1.15rem,1.7vw,1.5rem)] leading-[1.5] tracking-[-0.01em]"
           />
 
-          <Reveal className="mt-8 max-w-[62ch] space-y-5 text-[17px] leading-relaxed text-muted">
+          <Reveal className="mt-8 max-w-[62ch] space-y-5 text-[15px] md:text-[17px] leading-relaxed text-muted">
             <p>{md.bio[1]}</p>
             <p>{about.journey}</p>
           </Reveal>
@@ -178,7 +178,7 @@ export default function About() {
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line transition-colors duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
                   <Check size={14} aria-hidden="true" />
                 </span>
-                <span className="text-[17px] transition-transform duration-500 group-hover:translate-x-2">{m}</span>
+                <span className="text-[15px] md:text-[17px] transition-transform duration-500 group-hover:translate-x-2">{m}</span>
               </motion.li>
             ))}
           </ul>

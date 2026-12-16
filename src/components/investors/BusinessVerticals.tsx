@@ -70,7 +70,7 @@ export default function BusinessVerticals() {
       <div className="grid items-end gap-8 lg:grid-cols-[1.3fr_1fr]">
         <IrHeading index="01" label="Corporate Overview" text="One Vision. _Multiple Growth_ Opportunities." id="ir-overview-title" />
         <Reveal delay={0.15}>
-          <p className="max-w-[52ch] text-[17px] leading-relaxed text-muted">
+          <p className="max-w-[52ch] text-[15px] md:text-[17px] leading-relaxed text-muted">
             {groupName} brings together land development, construction and a flagship plotted community, alongside a property channel partner, digital marketing, an event venue, a Dubai real estate company and financial solutions, so one group can take a customer from an approved plot to a finished home. Each business is
             run by its own team.
           </p>

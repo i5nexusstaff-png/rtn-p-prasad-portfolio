@@ -189,7 +189,7 @@ export default function InvestorHero({ ready }: { ready: boolean }) {
           <motion.p {...fade(0.7)} className="mt-7 max-w-[46ch] font-display text-[clamp(1.2rem,1.9vw,1.6rem)] leading-snug text-fg">
             {irHero.subheading}
           </motion.p>
-          <motion.p {...fade(0.85)} className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-muted md:text-base">
+          <motion.p {...fade(0.85)} className="mt-4 max-w-[58ch] text-[14px] leading-relaxed text-muted md:text-base">
             {irHero.supporting}
           </motion.p>
           <motion.div {...fade(1)} className="mt-10 flex flex-wrap gap-3">

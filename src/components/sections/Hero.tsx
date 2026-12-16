@@ -353,7 +353,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           </motion.div>
         </motion.div>
 
-        {!desktop && <div className="relative z-10 -mx-4 mt-10 h-[min(82svh,150vw)]">{portrait}</div>}
+        {!desktop && <div className="relative z-10 -mx-4 mt-8 h-[min(62svh,125vw)] md:mt-10 md:h-[min(82svh,150vw)]">{portrait}</div>}
       </div>
 
       <motion.div

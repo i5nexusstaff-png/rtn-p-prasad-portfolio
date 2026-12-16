@@ -30,7 +30,7 @@ export default function ChairmanVision() {
       <div aria-hidden="true" className="absolute inset-0" style={{ background: 'radial-gradient(60% 70% at 20% 60%, rgba(201,160,140,0.22), transparent 70%)' }} />
       <div className="gutter relative grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         {/* portrait */}
-        <div className="relative mx-auto w-full max-w-[460px]">
+        <div className="relative mx-auto w-full max-w-[270px] md:max-w-[460px]">
           <div aria-hidden="true" className="absolute inset-x-6 top-[12%] bottom-0 rounded-t-[220px] border border-[#c9a08c]/40 bg-[linear-gradient(180deg,#8c6452,#51413b)] shadow-[0_50px_90px_-50px_rgba(81,65,59,0.7)]" />
           <div aria-hidden="true" className="absolute inset-x-12 top-[18%] bottom-0 rounded-t-[200px] border border-[#ecdcd3]/50" />
           <motion.img
@@ -43,15 +43,15 @@ export default function ChairmanVision() {
             decoding="async"
             className="portrait relative z-10 mx-auto h-auto w-[88%]"
           />
-          <div className="absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-surface to-transparent" aria-hidden="true" />
-          <div className="relative z-30 -mt-10 text-center">
+          <div className="absolute inset-x-0 bottom-0 z-20 h-52 bg-gradient-to-t from-surface from-65% to-transparent md:h-24 md:from-0%" aria-hidden="true" />
+          <div className="relative z-30 -mt-6 text-center md:-mt-10">
             <p className="font-display text-3xl font-semibold">{chairman.name}</p>
             <p className="mt-1 text-[13px] font-semibold tracking-[0.12em] text-[#9c7260] uppercase">{chairman.title}</p>
             <p className="mt-0.5 text-[13px] text-muted">{chairman.subtitle}</p>
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <SectionLabel index="06">Chairman’s Vision</SectionLabel>
           <SplitWords as="h2" text={chairman.heading} className="mt-7 text-[clamp(2.3rem,5vw,4.4rem)] leading-[1.04] font-semibold" stagger={0.045} />
           <GoldRule className="mt-6" />
@@ -95,14 +95,14 @@ export default function ChairmanVision() {
                   <motion.div key={current.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease: EASE }}>
                     <h3 className="text-2xl font-semibold">{current.title}</h3>
                     {current.body.map((p) => (
-                      <p key={p} className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-muted">
+                      <p key={p} className="mt-3 max-w-[62ch] text-[14px] md:text-[15px] leading-relaxed text-muted">
                         {p}
                       </p>
                     ))}
                     {current.list.length > 0 && (
                       <ul className="mt-4 space-y-2.5">
                         {current.list.map((l) => (
-                          <li key={l} className="flex gap-3 text-[15px] leading-relaxed">
+                          <li key={l} className="flex gap-3 text-[14px] md:text-[15px] leading-relaxed">
                             <span aria-hidden="true" className="mt-[0.6em] h-[6px] w-[6px] shrink-0 rotate-45 bg-[#c9a08c]" />
                             {l}
                           </li>
@@ -123,7 +123,7 @@ export default function ChairmanVision() {
                   e.preventDefault();
                   navigate('home', '#about');
                 }}
-                className="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#8c6452] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_18px_40px_-18px_rgba(140,100,82,0.9)] transition-colors hover:bg-[#6e5248]"
+                className="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#8c6452] px-7 py-3.5 text-[14px] md:text-[15px] font-semibold text-white shadow-[0_18px_40px_-18px_rgba(140,100,82,0.9)] transition-colors hover:bg-[#6e5248]"
               >
                 {chairman.cta}
                 <ArrowUpRight size={16} className="transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />

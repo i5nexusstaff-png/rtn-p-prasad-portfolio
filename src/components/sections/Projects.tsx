@@ -105,7 +105,7 @@ function ProjectSheet({ p, onClose }: { p: Project; onClose: () => void }) {
           <p className="mt-2 flex items-center gap-2 text-muted">
             <MapPin size={15} aria-hidden="true" /> {p.location}
           </p>
-          {p.overview && <p className="mt-6 text-[17px] leading-relaxed">{p.overview}</p>}
+          {p.overview && <p className="mt-6 text-[15px] md:text-[17px] leading-relaxed">{p.overview}</p>}
 
           {p.highlights && (
             <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">

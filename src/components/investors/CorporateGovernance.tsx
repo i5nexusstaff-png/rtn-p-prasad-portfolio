@@ -19,7 +19,7 @@ function DisclosureLibrary() {
             <ul className="mt-4 divide-y divide-line">
               {cat.docs.map((d) => (
                 <li key={d.href}>
-                  <a href={d.href} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 py-3 text-[15px] hover:text-accent-text">
+                  <a href={d.href} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 py-3 text-[14px] md:text-[15px] hover:text-accent-text">
                     <span>
                       {d.title}
                       <span className="block text-[12px] text-faint">
@@ -59,7 +59,7 @@ function Faq() {
                   aria-expanded={isOpen}
                   aria-controls={`ir-faq-a${i}`}
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="group flex w-full items-center justify-between gap-6 py-5 text-left text-[17px] font-semibold transition-colors hover:text-accent-text"
+                  className="group flex w-full items-center justify-between gap-6 py-5 text-left text-[15px] md:text-[17px] font-semibold transition-colors hover:text-accent-text"
                 >
                   {f.q}
                   <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-500 ${isOpen ? 'rotate-45 border-[#8c6452] bg-[#8c6452] text-white' : 'border-line'}`}>
@@ -79,7 +79,7 @@ function Faq() {
                     transition={{ duration: 0.45, ease: EASE }}
                     className="overflow-hidden"
                   >
-                    <p className="max-w-[70ch] pr-14 pb-6 text-[15px] leading-relaxed text-muted">{f.a}</p>
+                    <p className="max-w-[70ch] pr-14 pb-6 text-[14px] md:text-[15px] leading-relaxed text-muted">{f.a}</p>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -97,7 +97,7 @@ export default function CorporateGovernance() {
       <div className="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr]">
         <IrHeading index="09" label="Corporate Governance & Transparency" text="Trust Begins with _Transparency._" id="ir-governance-title" />
         <Reveal delay={0.1}>
-          <p className="max-w-[50ch] text-[17px] leading-relaxed text-muted">
+          <p className="max-w-[50ch] text-[15px] md:text-[17px] leading-relaxed text-muted">
             What is published today, and what will be added when it is officially approved. Items marked “To be published” are not yet available.
           </p>
         </Reveal>
@@ -124,7 +124,7 @@ export default function CorporateGovernance() {
               )}
             </div>
             <h3 className="mt-5 text-[1.45rem] leading-tight font-semibold">{g.title}</h3>
-            <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{g.text}</p>
+            <p className="mt-2 flex-1 text-[14px] md:text-[15px] leading-relaxed text-muted">{g.text}</p>
             {g.link && (
               <a href={g.link.href} target="_blank" rel="noreferrer" className="group mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-accent-text">
                 {g.link.label}

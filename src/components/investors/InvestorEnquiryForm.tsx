@@ -219,12 +219,12 @@ export default function InvestorEnquiryForm() {
         <div className="lg:sticky lg:top-32 lg:self-start">
           <IrHeading index="08" label="Investor Enquiry" text="Be Part of _Our Growth Journey._" id="ir-enquiry-title" />
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-[44ch] text-[17px] leading-relaxed text-muted">
+            <p className="mt-6 max-w-[44ch] text-[15px] md:text-[17px] leading-relaxed text-muted">
               Connect with i5 Groups to discuss your investment interests, business opportunities and strategic collaborations.
             </p>
           </Reveal>
           <Reveal delay={0.15}>
-            <ul className="mt-8 space-y-4 text-[15px]">
+            <ul className="mt-8 space-y-4 text-[14px] md:text-[15px]">
               {['A response from the Investor Relations team', 'Virtual consultations for NRIs, across time zones', 'Your details used only to respond to your enquiry'].map((t) => (
                 <li key={t} className="flex gap-3">
                   <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#8c6452] text-white">
@@ -444,7 +444,7 @@ export default function InvestorEnquiryForm() {
                 type="submit"
                 disabled={submitting}
                 aria-busy={submitting}
-                className="group relative inline-flex min-h-14 items-center justify-center gap-3 overflow-hidden rounded-full bg-[#8c6452] px-8 py-4 text-[15px] font-semibold text-white shadow-[0_20px_44px_-18px_rgba(140,100,82,0.95)] transition-[background-color,transform] duration-300 hover:bg-[#6e5248] active:scale-[0.98] disabled:cursor-wait disabled:opacity-80"
+                className="group relative inline-flex min-h-14 items-center justify-center gap-3 overflow-hidden rounded-full bg-[#8c6452] px-8 py-4 text-[14px] md:text-[15px] font-semibold text-white shadow-[0_20px_44px_-18px_rgba(140,100,82,0.95)] transition-[background-color,transform] duration-300 hover:bg-[#6e5248] active:scale-[0.98] disabled:cursor-wait disabled:opacity-80"
               >
                 <span aria-hidden="true" className="absolute inset-0 -translate-x-full bg-[linear-gradient(100deg,transparent,rgba(255,255,255,0.18),transparent)] transition-transform duration-1000 group-hover:translate-x-full" />
                 {submitting ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Handshake size={18} className="transition-transform duration-500 group-hover:-rotate-12" aria-hidden="true" />}

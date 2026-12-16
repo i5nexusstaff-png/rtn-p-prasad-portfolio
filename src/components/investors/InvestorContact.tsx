@@ -37,7 +37,7 @@ export default function InvestorContact() {
                   e.preventDefault();
                   scrollTo('#ir-enquiry', { offset: -20 });
                 }}
-                className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-[#8c6452] px-8 py-4 text-[16px] font-semibold text-white shadow-[0_24px_60px_-20px_rgba(140,100,82,0.9)] transition-colors hover:bg-[#6e5248]"
+                className="group inline-flex min-h-14 items-center gap-3 rounded-full bg-[#8c6452] px-8 py-4 text-[14.5px] md:text-[16px] font-semibold text-white shadow-[0_24px_60px_-20px_rgba(140,100,82,0.9)] transition-colors hover:bg-[#6e5248]"
               >
                 <Send size={18} aria-hidden="true" /> Open the enquiry form
                 <ArrowUpRight size={16} className="transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />

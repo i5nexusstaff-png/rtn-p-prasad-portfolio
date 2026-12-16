@@ -111,7 +111,7 @@ export default function HandshakeStage({
                   </span>
                 )}
               </h2>
-              <p id="ir-stage-desc" className="mx-auto mt-3 max-w-[44ch] text-[15px] text-muted">
+              <p id="ir-stage-desc" className="mx-auto mt-3 max-w-[44ch] text-[14px] md:text-[15px] text-muted">
                 {view === 'sending' ? 'Please keep this window open for a moment.' : 'Your enquiry has reached our team.'}
               </p>
             </motion.div>
@@ -123,7 +123,7 @@ export default function HandshakeStage({
               <h2 id="ir-stage-title" className="mt-4 text-[clamp(1.9rem,4vw,3rem)] leading-tight font-semibold">
                 Thank you, {first}. <span className="gilded font-serif italic">Let’s grow together.</span>
               </h2>
-              <p id="ir-stage-desc" className="mx-auto mt-4 max-w-[50ch] text-[15px] leading-relaxed text-muted">
+              <p id="ir-stage-desc" className="mx-auto mt-4 max-w-[50ch] text-[14px] md:text-[15px] leading-relaxed text-muted">
                 Your enquiry has reached the i5 Groups Investor Relations team. A member of the team will contact you using the details you shared.
               </p>
               {reference && (
@@ -137,7 +137,7 @@ export default function HandshakeStage({
                 </div>
               )}
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <button ref={primary} type="button" onClick={onClose} className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#8c6452] px-7 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#6e5248]">
+                <button ref={primary} type="button" onClick={onClose} className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#8c6452] px-7 py-3 text-[14px] md:text-[15px] font-semibold text-white transition-colors hover:bg-[#6e5248]">
                   Done
                   <ArrowRight size={16} className="transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true" />
                 </button>
@@ -149,17 +149,17 @@ export default function HandshakeStage({
               <h2 id="ir-stage-title" className="mt-3 text-[clamp(1.7rem,3.6vw,2.6rem)] leading-tight font-semibold">
                 Your enquiry hasn’t reached us yet.
               </h2>
-              <p id="ir-stage-desc" role="alert" className="mx-auto mt-3 max-w-[50ch] text-[15px] leading-relaxed text-muted">
+              <p id="ir-stage-desc" role="alert" className="mx-auto mt-3 max-w-[50ch] text-[14px] md:text-[15px] leading-relaxed text-muted">
                 {error} Your details are still in the form.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <button ref={primary} type="button" onClick={onRetry} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#8c6452] px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#6e5248]">
+                <button ref={primary} type="button" onClick={onRetry} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#8c6452] px-6 py-3 text-[14px] md:text-[15px] font-semibold text-white transition-colors hover:bg-[#6e5248]">
                   <RotateCcw size={16} aria-hidden="true" /> Review and try again
                 </button>
-                <a href={`mailto:${irContact.email}?subject=${encodeURIComponent('Investor enquiry')}`} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-6 py-3 text-[15px] font-semibold transition-colors hover:border-[#8c6452] hover:text-[#8c6452]">
+                <a href={`mailto:${irContact.email}?subject=${encodeURIComponent('Investor enquiry')}`} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-6 py-3 text-[14px] md:text-[15px] font-semibold transition-colors hover:border-[#8c6452] hover:text-[#8c6452]">
                   <Mail size={16} aria-hidden="true" /> Email us
                 </a>
-                <a href={irContact.phone.href} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-6 py-3 text-[15px] font-semibold transition-colors hover:border-[#8c6452] hover:text-[#8c6452]">
+                <a href={irContact.phone.href} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line px-6 py-3 text-[14px] md:text-[15px] font-semibold transition-colors hover:border-[#8c6452] hover:text-[#8c6452]">
                   <Phone size={16} aria-hidden="true" /> {irContact.phone.label}
                 </a>
               </div>

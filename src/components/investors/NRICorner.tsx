@@ -29,7 +29,7 @@ export default function NRICorner() {
           <div>
             <IrHeading index="04" label="NRI Investment Corner" text={nri.heading} id="ir-nri-title" />
             <Reveal delay={0.1}>
-              <p className="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-muted">{nri.intro}</p>
+              <p className="mt-6 max-w-[52ch] text-[15px] md:text-[17px] leading-relaxed text-muted">{nri.intro}</p>
             </Reveal>
 
             {/* world clocks */}
@@ -51,7 +51,7 @@ export default function NRICorner() {
                       transition={{ duration: 0.7, delay: i * 0.06, ease: EASE }}
                       className="rounded-2xl bg-surface px-4 py-3 transition-colors duration-300 hover:bg-surface-2"
                     >
-                      <p className="text-[15px] font-semibold">{m.country}</p>
+                      <p className="text-[14px] md:text-[15px] font-semibold">{m.country}</p>
                       <p className="mt-0.5 flex items-baseline justify-between gap-2 text-[13px] text-muted">
                         {m.city}
                         <span className="font-display text-base font-semibold text-accent-text tabular-nums">{fmt(m.tz, now)}</span>
@@ -69,7 +69,7 @@ export default function NRICorner() {
                   {nri.cta}
                   <ArrowRight size={16} className="transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true" />
                 </button>
-                <a href={nri.guidelines.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 text-[15px] font-semibold text-accent-text underline decoration-1 underline-offset-4">
+                <a href={nri.guidelines.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 text-[14px] md:text-[15px] font-semibold text-accent-text underline decoration-1 underline-offset-4">
                   {nri.guidelines.label}
                   <ArrowUpRight size={15} className="transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
                 </a>
@@ -93,7 +93,7 @@ export default function NRICorner() {
                     <span className="grid h-11 w-11 place-items-center rounded-xl bg-surface text-accent-text transition-colors duration-500 group-hover:bg-[#8c6452] group-hover:text-white">
                       <Icon size={19} aria-hidden="true" />
                     </span>
-                    <h3 className="mt-4 font-sans text-[16px] font-bold tracking-normal">{f.title}</h3>
+                    <h3 className="mt-4 font-sans text-[14.5px] md:text-[16px] font-bold tracking-normal">{f.title}</h3>
                     <p className="mt-1 text-[14px] leading-relaxed text-muted">{f.text}</p>
                   </motion.li>
                 );

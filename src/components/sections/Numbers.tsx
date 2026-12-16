@@ -148,7 +148,7 @@ export default function Numbers() {
             className="max-w-[18ch] text-[clamp(2rem,4vw,3.6rem)] leading-[1.02] font-semibold tracking-[-0.02em]"
           />
           <motion.p
-            className="max-w-[36ch] text-[15px] leading-relaxed text-muted md:text-right"
+            className="max-w-[36ch] text-[14px] md:text-[15px] leading-relaxed text-muted md:text-right"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '0px 0px -10% 0px' }}

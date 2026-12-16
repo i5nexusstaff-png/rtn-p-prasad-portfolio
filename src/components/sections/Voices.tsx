@@ -6,7 +6,7 @@ function Card({ t }: { t: Testimonial }) {
   return (
     <figure className="mx-3 flex w-[min(82vw,420px)] shrink-0 flex-col justify-between rounded-[24px] border border-line bg-surface p-7 whitespace-normal transition-colors duration-500 hover:border-accent/60">
       <Quote size={22} className="text-accent" aria-hidden="true" />
-      <blockquote className="mt-5 text-[16px] leading-relaxed">{t.quote}</blockquote>
+      <blockquote className="mt-5 text-[14.5px] md:text-[16px] leading-relaxed">{t.quote}</blockquote>
       <figcaption className="mt-6 flex items-center gap-3">
         <span className="grid h-10 w-10 place-items-center rounded-full bg-bg font-semibold text-accent-text">{t.name.replace(/^(Mr|Mrs|Ms|Md)\.\s*/, '').charAt(0)}</span>
         <span>

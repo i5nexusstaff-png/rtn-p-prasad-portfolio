@@ -17,7 +17,7 @@ export default function WhyI5() {
           <div className="lg:sticky lg:top-32 lg:self-start">
             <IrHeading index="02" label="Why Consider i5 Groups" text="Built on Trust. _Driven by Vision._" id="ir-why-title" />
             <Reveal delay={0.1}>
-              <p className="mt-6 max-w-[46ch] text-[17px] leading-relaxed text-muted">What the group has built so far, and the principles it builds on. Every figure below is as published on the group’s official website.</p>
+              <p className="mt-6 max-w-[46ch] text-[15px] md:text-[17px] leading-relaxed text-muted">What the group has built so far, and the principles it builds on. Every figure below is as published on the group’s official website.</p>
             </Reveal>
 
             {/* verified figures only (company.ts → verified: true) */}
@@ -58,7 +58,7 @@ export default function WhyI5() {
                   </span>
                   <div className="pt-1">
                     <h3 className="text-[1.45rem] leading-tight font-semibold">{s.title}</h3>
-                    <p className="mt-2 max-w-[54ch] text-[15px] leading-relaxed text-muted">{s.text}</p>
+                    <p className="mt-2 max-w-[54ch] text-[14px] md:text-[15px] leading-relaxed text-muted">{s.text}</p>
                   </div>
                 </motion.li>
               );

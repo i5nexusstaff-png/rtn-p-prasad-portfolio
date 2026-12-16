@@ -76,7 +76,7 @@ export default function Nav({ ready, route = 'home' }: { ready: boolean; route?:
               </span>
             ) : (
               <span className="leading-none">
-                <span className="block font-serif text-[15px] italic text-muted">Rtn. P.</span>
+                <span className="block font-serif text-[14px] md:text-[15px] italic text-muted">Rtn. P.</span>
                 <span className="block font-display text-[21px] font-semibold">Prasad</span>
               </span>
             )}
