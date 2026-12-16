@@ -5,12 +5,12 @@
  */
 
 /**
- * Photo helpers. By default photos load from the official sites. After `npm run assets:fetch`
- * (once the company confirms usage rights), set VITE_SELF_HOST_ASSETS=true to serve local copies.
+ * Photo helpers. i5 Housing photos are copies kept in public/media/i5housing, so they keep showing
+ * when i5housing.com has a problem; after adding a new one, run `npm run assets:fetch`.
+ * i5 Builders photos load from i5builders.in.
  */
-const selfHost = import.meta.env?.VITE_SELF_HOST_ASSETS === 'true';
-export const H = (path: string) => (selfHost ? `/assets/i5housing${path}` : `https://www.i5housing.com${path}`);
-export const B = (path: string) => (selfHost ? `/assets/i5builders${path}` : `https://i5builders.in${path}`);
+export const H = (path: string) => `/media/i5housing${path}`;
+export const B = (path: string) => `https://i5builders.in${path}`;
 /** Links that must always point at the official site (brochures, pages, share images). */
 export const OFFICIAL = (path: string) => `https://www.i5housing.com${path}`;
 

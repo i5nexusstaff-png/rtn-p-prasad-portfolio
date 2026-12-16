@@ -111,16 +111,14 @@ Rules the data follows:
 
 ## Images
 
-Photos load from `i5housing.com` and `i5builders.in`, the company's own sites, through the `H()` and `B()` helpers in `company.ts`.
-To self-host them once the company confirms usage rights:
+i5 Housing photos are copies kept in `public/media/i5housing` (the `H()` helper in `company.ts`). i5 Builders photos load from `i5builders.in` (`B()`).
+After using a new i5 Housing photo in the data files, copy it in with:
 
 ```bash
-npm run assets:fetch                         # saves files to public/assets/i5housing and public/assets/i5builders
-VITE_SELF_HOST_ASSETS=true npm run build     # on Cloudflare: add VITE_SELF_HOST_ASSETS=true as an environment variable
+npm run assets:fetch                         # downloads only the photos that are missing
 ```
 
-`node scripts/fetch-assets.mjs --dry` lists the files without downloading them.
-Because `/assets/*` is cached for a year, give a replaced photo a new file name.
+`node scripts/fetch-assets.mjs --dry` lists the missing files without downloading them.
 
 YouTube videos play through `youtube-nocookie.com` and only load when someone presses play.
 
